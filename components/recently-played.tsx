@@ -431,8 +431,8 @@ export function RecentlyPlayed() {
   const fetchRecentTracks = useCallback(async () => {
     try {
       const response = await fetch("/api/apple-music");
-      const data = await response.json();
-      if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(data)) {
         const message =
           typeof data?.error === "string"
             ? data.error

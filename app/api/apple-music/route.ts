@@ -22,6 +22,9 @@ interface AppleMusicSong {
   };
 }
 
+// Avoid 502/504 for upstream failures: Cloudflare replaces those bodies with
+// its own plain-text error page, hiding the JSON error from the client.
+
 // Explicitly include library plays and their public catalog metadata.
 const RECENT_TRACKS_URL =
   "https://api.music.apple.com/v1/me/recent/played/tracks?limit=5&types=songs,library-songs&include[library-songs]=catalog";
@@ -77,7 +80,7 @@ export async function GET() {
               error:
                 "Apple Music sync needs to be reauthorized. The stored APPLE_MUSIC_USER_TOKEN is no longer valid.",
             },
-            { status: 502 }
+            { status: 503 }
           );
         }
       }
@@ -89,7 +92,7 @@ export async function GET() {
 
       return NextResponse.json(
         { error: `Apple Music API request failed: ${appleError}` },
-        { status: 502 }
+        { status: 503 }
       );
     }
 
