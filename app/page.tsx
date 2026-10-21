@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site, projects } from "@/lib/site";
+import { site, projects, contributions, contributionsIntro } from "@/lib/site";
 import { Reveal } from "@/components/reveal";
 import { SocialRow } from "@/components/social-row";
 import { LocalClock } from "@/components/local-clock";
@@ -88,7 +88,7 @@ export default function Home() {
       {/* ---------------- Work ---------------- */}
       <section id="work" className={`${container} scroll-mt-24 py-16`}>
         <Reveal>
-          <SectionLabel index="01">Selected work</SectionLabel>
+          <SectionLabel index="01">My projects</SectionLabel>
         </Reveal>
         <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
@@ -99,10 +99,47 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------------- Open source ---------------- */}
+      <section id="open-source" className={`${container} scroll-mt-24 py-16`}>
+        <Reveal>
+          <SectionLabel index="02">Open source</SectionLabel>
+          <p className="mb-8 max-w-2xl text-(--ink-dim) md:text-lg md:leading-relaxed">
+            {contributionsIntro}
+          </p>
+        </Reveal>
+        <Reveal delay={60}>
+          <ul className="divide-y divide-(--line) border-y border-(--line)">
+            {contributions.map((c) => (
+              <li key={c.repo}>
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-6"
+                >
+                  <span className="flex flex-col gap-0.5 sm:w-80 sm:shrink-0">
+                    <span className="flex items-center gap-2 font-mono text-sm text-(--ink)">
+                      <Icon.github className="h-4 w-4 text-(--ink-faint)" />
+                      {c.repo}
+                    </span>
+                    <span className="text-xs text-(--ink-faint)">{c.project}</span>
+                  </span>
+                  <span className="flex-1 text-sm text-(--ink-dim)">{c.summary}</span>
+                  <span className="flex items-center gap-3 font-mono text-xs text-(--ink-faint)">
+                    ★ {c.stars}
+                    <Icon.arrowUpRight className="h-4 w-4 transition-colors group-hover:text-(--accent)" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
       {/* ---------------- About ---------------- */}
       <section id="about" className={`${container} scroll-mt-24 py-16`}>
         <Reveal>
-          <SectionLabel index="02">About</SectionLabel>
+          <SectionLabel index="03">About</SectionLabel>
         </Reveal>
         <div className="grid gap-10 md:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal>
@@ -145,7 +182,7 @@ export default function Home() {
       {/* ---------------- Contact ---------------- */}
       <section id="contact" className={`${container} scroll-mt-24 py-16`}>
         <Reveal>
-          <SectionLabel index="03">Contact</SectionLabel>
+          <SectionLabel index="04">Contact</SectionLabel>
           <h2 className="mb-8 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Let&apos;s build something.
           </h2>

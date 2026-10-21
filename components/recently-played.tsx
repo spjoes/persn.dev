@@ -510,7 +510,7 @@ export function RecentlyPlayed() {
         {Header}
         <div className="flex gap-4 overflow-hidden sm:grid sm:grid-cols-5 sm:gap-5">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="shrink-0 basis-[42%] sm:basis-auto">
+            <div key={i} className="w-[42%] min-w-0 shrink-0 basis-[42%] sm:w-auto sm:basis-auto">
               <div className="relative aspect-square overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)]">
                 <div
                   className="absolute inset-0"
@@ -552,7 +552,7 @@ export function RecentlyPlayed() {
               target="_blank"
               rel="noopener noreferrer"
               style={albumVars}
-              className="group relative block shrink-0 basis-[42%] snap-start outline-none sm:basis-auto"
+              className="group relative block w-[42%] min-w-0 max-w-[42%] shrink-0 basis-[42%] snap-start outline-none sm:w-auto sm:max-w-none sm:basis-auto"
               aria-label={`${track.name} by ${track.artist}`}
             >
               <div className="relative aspect-square">

@@ -96,6 +96,41 @@ export const projects: Project[] = [
   },
 ];
 
+export interface Contribution {
+  repo: string;
+  stars: string;
+  project: string;
+  summary: string;
+  href: string;
+}
+
+export const contributionsIntro =
+  "I rely on a lot of open-source software, so when something breaks or falls short, I fix it upstream. Here are a few of my merged contributions to projects used by thousands of people.";
+
+export const contributions: Contribution[] = [
+  {
+    repo: "NousResearch/hermes-agent",
+    stars: "255k",
+    project: "Open-source AI agent from Nous Research",
+    summary: "Fixed authentication for self-hosted deployments.",
+    href: "https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+is%3Amerged+author%3Aspjoes",
+  },
+  {
+    repo: "Tautulli/Tautulli",
+    stars: "6.6k",
+    project: "Monitoring and analytics for Plex Media Server",
+    summary: "Hardened session security after password changes.",
+    href: "https://github.com/Tautulli/Tautulli/pulls?q=is%3Apr+is%3Amerged+author%3Aspjoes",
+  },
+  {
+    repo: "sowahq/compress.lol",
+    stars: "316",
+    project: "In-browser video compressor",
+    summary: "Reworked the color themes, fixed bugs, and added translations.",
+    href: "https://github.com/sowahq/compress.lol/pulls?q=is%3Apr+is%3Amerged+author%3Aspjoes",
+  },
+];
+
 export interface SocialLink {
   label: string;
   href: string;
