@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const NAV = [
-  { label: "Work", target: "work" },
+  { label: "Projects", target: "work" },
   { label: "About", target: "about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", target: "contact" },
@@ -17,7 +17,6 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
 
-  // Hairline + subtle background only after leaving the top
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -25,7 +24,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scrollspy for the home page sections
   useEffect(() => {
     if (!isHome) return;
     const ids = NAV.filter((n) => "target" in n).map((n) => (n as { target: string }).target);

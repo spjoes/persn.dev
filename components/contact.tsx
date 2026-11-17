@@ -6,8 +6,8 @@ export function Contact() {
     <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
       <div>
         <p className="max-w-md text-[var(--ink-dim)]">
-          Have a question, an idea, or just want to say hi? My inbox is open,
-          and I read everything.
+          Email is the best way to reach me. I&apos;m also on Discord, Signal,
+          Bluesky, and X.
         </p>
 
         <a

@@ -482,12 +482,13 @@ export function RecentlyPlayed() {
   }, [tracks, palettes]);
 
   const Header = (
-    <div className="mb-8 flex items-center gap-4">
-      <span className="eyebrow">Recently played</span>
-      <span className="h-px flex-1 bg-[var(--line)]" />
-      <span className="inline-flex items-center gap-1.5 text-[var(--ink-faint)]">
+    <div className="mb-6 flex items-baseline justify-between gap-4">
+      <h2 className="text-lg font-semibold tracking-tight text-[var(--ink)]">
+        Recently played
+      </h2>
+      <span className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-faint)]">
         <Icon.appleMusic className="h-3.5 w-3.5" />
-        <span className="font-mono text-[11px] tracking-wide">Apple Music</span>
+        Apple Music
       </span>
     </div>
   );

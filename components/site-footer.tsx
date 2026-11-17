@@ -20,7 +20,7 @@ export function SiteFooter() {
                 .dev
               </span>
             </Link>
-            <p className="font-mono text-xs text-[var(--ink-faint)]">
+            <p className="text-xs text-[var(--ink-faint)]">
               © {year} {site.name}
             </p>
           </div>

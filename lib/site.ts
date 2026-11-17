@@ -8,8 +8,8 @@ export const site = {
   location: "Columbus, Ohio",
   timeZone: "America/New_York",
   email: "joeykerp@gmail.com",
-  // Short, human intro. No filler.
-  intro: "I build functional, good-looking software for what comes next.",
+  intro:
+    "I'm a Computer Science and Engineering student at The Ohio State University. Most of my free time goes into side projects. Some of them even get finished.",
   description:
     "Personal website of Joseph Kerper, a software engineer at Ohio State. Projects, writing, and whatever I'm listening to.",
 };
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     title: "Pokedex0",
     year: "2025",
     description:
-      "A Pokémon collection tracker built for more customization, more features, and a better experience than what was out there.",
+      "A Pokémon collection tracker with more customization and more features than the trackers that already existed.",
     image: "/images/projects/pokedex0.jpg",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
     twitter: "https://x.com/PokedexZero",
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     title: "The Convergence",
     year: "2025",
     description:
-      "A platform where autonomous AI agents improve over time by combining multi-armed bandit learning, peer-to-peer teaching, and evolutionary competition.",
+      "A platform where AI agents get better over time using multi-armed bandit learning, teaching each other, and competing in an evolutionary setup.",
     image: "/images/projects/convergence.jpg",
     tags: ["Python", "Reinforcement Learning", "Thompson Sampling"],
     devpost: "https://devpost.com/software/the-convergence",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     title: "Detour",
     year: "2025",
     description:
-      "An AI travel guide that builds custom itineraries with distinct guide personalities and verified facts, so you get routes that actually match your vibe.",
+      "An AI travel guide that plans custom itineraries, with several guide personalities to choose from and fact-checked stops.",
     image: "/images/projects/detour.jpg",
     tags: ["React Native", "Expo", "DigitalOcean", "TypeScript"],
     github: "https://github.com/spjoes/detour",
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     title: "persn.dev",
     year: "2025",
     description:
-      "This website. My corner of the internet: portfolio, blog, and a live look at what I'm listening to.",
+      "This website. Projects, a blog, and whatever I've been listening to on Apple Music.",
     image: "/images/projects/persndev.jpg",
     tags: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
     github: "https://github.com/spjoes/persn.dev",
@@ -105,7 +105,7 @@ export interface Contribution {
 }
 
 export const contributionsIntro =
-  "I rely on a lot of open-source software, so when something breaks or falls short, I fix it upstream. Here are a few of my merged contributions to projects used by thousands of people.";
+  "I use a lot of open-source software, and when I hit a bug or a missing feature I try to fix it upstream. A few of my merged pull requests:";
 
 export const contributions: Contribution[] = [
   {
@@ -134,11 +134,9 @@ export const contributions: Contribution[] = [
 export interface SocialLink {
   label: string;
   href: string;
-  /** icon name resolved in components/icons.tsx */
   icon: string;
 }
 
-// Primary socials (compact row in the hero)
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/spjoes", icon: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/jkerper/", icon: "linkedin" },
@@ -147,7 +145,6 @@ export const socials: SocialLink[] = [
   { label: "Email", href: "mailto:joeykerp@gmail.com", icon: "mail" },
 ];
 
-// Full contact set (Get in touch section)
 export const contactLinks: SocialLink[] = [
   { label: "Email", href: "mailto:joeykerp@gmail.com", icon: "mail" },
   {

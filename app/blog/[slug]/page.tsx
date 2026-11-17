@@ -64,7 +64,6 @@ export default async function BlogPost({ params }: BlogPostProps) {
   return (
     <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10">
       <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
-        {/* Meta sidebar */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <Link
             href="/blog"
@@ -76,21 +75,21 @@ export default async function BlogPost({ params }: BlogPostProps) {
 
           <dl className="mt-8 space-y-6 border-t border-[var(--line)] pt-6">
             <div>
-              <dt className="eyebrow mb-2">Published</dt>
-              <dd className="font-mono text-sm text-[var(--ink)]">
+              <dt className="mb-1.5 text-sm text-[var(--ink-faint)]">Published</dt>
+              <dd className="text-sm text-[var(--ink)]">
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
               </dd>
             </div>
             {post.tags.length > 0 && (
               <div>
-                <dt className="eyebrow mb-2">Tags</dt>
+                <dt className="mb-1.5 text-sm text-[var(--ink-faint)]">Tags</dt>
                 <dd className="flex flex-wrap gap-1.5">
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-[var(--line)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-faint)]"
+                      className="rounded-md border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--ink-faint)]"
                     >
-                      #{tag}
+                      {tag}
                     </span>
                   ))}
                 </dd>
@@ -99,7 +98,6 @@ export default async function BlogPost({ params }: BlogPostProps) {
           </dl>
         </aside>
 
-        {/* Article */}
         <article className="min-w-0">
           <header className="mb-10">
             <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
@@ -124,18 +122,17 @@ export default async function BlogPost({ params }: BlogPostProps) {
                   sizes="(max-width: 1024px) 100vw, 900px"
                   className="object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/5" />
               </div>
             </figure>
           ) : (
-            <hr className="rule mb-10" />
+            <hr className="mb-10 border-[var(--line)]" />
           )}
 
           <div className="prose max-w-[72ch]">
             <MDXRemote source={post.content} />
           </div>
 
-          <hr className="rule my-12" />
+          <hr className="my-12 border-[var(--line)]" />
 
           <Link
             href="/blog"

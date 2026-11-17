@@ -4,12 +4,11 @@ import { Icon } from "@/components/icons";
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60vh] w-full max-w-4xl flex-col items-center justify-center px-6 py-24 text-center">
-      <p className="font-mono text-sm text-[var(--accent)]">404</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-        Page not found
+      <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+        404
       </h1>
       <p className="mt-4 max-w-sm text-[var(--ink-dim)]">
-        The page you&apos;re looking for doesn&apos;t exist or has moved.
+        There&apos;s nothing at this address.
       </p>
       <Link
         href="/"

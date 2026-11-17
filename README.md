@@ -10,7 +10,7 @@ Apple Music module provide the only real pops of color.
 - **Tailwind CSS v4** with a small token layer in `app/globals.css`
 - **MDX** blog via `next-mdx-remote` (+ RSS / Atom feeds)
 - **Apple Music** "Recently Played" — live, with per-album accent extraction
-- Geist / Geist Mono, lightweight IntersectionObserver scroll reveals
+- Geist / Geist Mono
 
 ## Getting started
 

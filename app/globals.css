@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------ *
- *  persn.dev — design tokens
- *  Near-monochrome, deep dark. One restrained cool accent.
- * ------------------------------------------------------------------ */
-
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
@@ -16,7 +11,7 @@
   --color-ink: #ededee;
   --color-ink-dim: #a1a1aa;
   --color-ink-faint: #6b6b74;
-  --color-accent: #8b9dff; /* whisper of periwinkle — used sparingly */
+  --color-accent: #8b9dff;
 }
 
 :root {
@@ -53,31 +48,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
-}
-
-/* A very quiet vignette + grain gives the flat dark some depth */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(120% 80% at 50% -10%, rgba(139, 157, 255, 0.05), transparent 60%),
-    radial-gradient(100% 60% at 50% 110%, rgba(255, 255, 255, 0.02), transparent 70%);
-  pointer-events: none;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.025;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
@@ -85,7 +56,6 @@ body::after {
   color: #fff;
 }
 
-/* Focus — visible only for keyboard users */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -95,7 +65,6 @@ body::after {
   outline: none;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -117,42 +86,7 @@ html {
   scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
 }
 
-/* ------------------------------------------------------------------ *
- *  Reusable primitives
- * ------------------------------------------------------------------ */
-
-/* Eyebrow / section label — mono, tracked, dim */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-/* Underline-on-hover link used in prose / inline */
-.link {
-  color: var(--ink);
-  text-decoration: none;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 0.3s ease, color 0.2s ease;
-}
-.link:hover {
-  color: #fff;
-  background-size: 100% 1px;
-}
-
-/* A hairline that fades at the edges */
-.rule {
-  height: 1px;
-  border: 0;
-  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
-}
-
-/* Hide scrollbar (used by the mobile album rail) while keeping scroll */
+/* Mobile album rail scrolls sideways without a visible scrollbar */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -161,29 +95,7 @@ html {
   display: none;
 }
 
-/* Reveal-on-scroll (JS toggles .is-in) */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ------------------------------------------------------------------ *
- *  Blog prose
- * ------------------------------------------------------------------ */
+/* Blog prose */
 .prose {
   color: var(--ink-dim);
   font-size: 1.02rem;
@@ -212,7 +124,6 @@ html {
   font-size: 1.2rem;
   margin-top: 2em;
 }
-/* first content block shouldn't push away from the divider */
 .prose > :first-child {
   margin-top: 0;
 }

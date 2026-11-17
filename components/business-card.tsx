@@ -15,7 +15,7 @@ export function BusinessCard({ contactPhone }: { contactPhone: string | null }) 
     ...(contactPhone
       ? [
           {
-            icon: "mail" as IconName, // replaced below with phone glyph inline
+            icon: "phone" as IconName,
             label: "Text",
             value: contactPhone,
             href: `sms:+1${contactPhone.replace(/\D/g, "")}`,
@@ -46,7 +46,6 @@ export function BusinessCard({ contactPhone }: { contactPhone: string | null }) 
     <div className="flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
         <div className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-soft)] shadow-2xl shadow-black/50">
-          {/* header */}
           <div className="flex items-center gap-4 border-b border-[var(--line)] p-6">
             <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-2xl border border-[var(--line-strong)]">
               <Image
@@ -63,16 +62,15 @@ export function BusinessCard({ contactPhone }: { contactPhone: string | null }) 
                 {site.name}
               </h1>
               <p className="text-sm text-[var(--ink-dim)]">{site.role}</p>
-              <p className="font-mono text-xs text-[var(--ink-faint)]">
+              <p className="text-xs text-[var(--ink-faint)]">
                 The Ohio State University
               </p>
             </div>
           </div>
 
-          {/* contact rows */}
           <div className="flex flex-col p-2.5">
             {rows.map((row) => {
-              const Glyph = row.label === "Text" ? Icon.clock : Icon[row.icon];
+              const Glyph = Icon[row.icon];
               return (
                 <a
                   key={row.label}
@@ -98,22 +96,11 @@ export function BusinessCard({ contactPhone }: { contactPhone: string | null }) 
             })}
           </div>
 
-          {/* tech */}
           <div className="border-t border-[var(--line)] p-6">
-            <p className="eyebrow mb-3">Tech I reach for</p>
-            <div className="flex flex-wrap gap-1.5">
-              {tech.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-md border border-[var(--line)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-dim)]"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
+            <p className="mb-1.5 text-[13px] text-[var(--ink-faint)]">Tech I use most</p>
+            <p className="text-sm text-[var(--ink-dim)]">{tech.join(", ")}</p>
           </div>
 
-          {/* footer link */}
           <a
             href={site.url}
             target="_blank"
@@ -129,10 +116,6 @@ export function BusinessCard({ contactPhone }: { contactPhone: string | null }) 
             <Icon.arrowUpRight className="h-5 w-5 text-[var(--ink-faint)] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
           </a>
         </div>
-
-        <p className="mt-6 text-center font-mono text-xs text-[var(--ink-faint)]">
-          {site.name}
-        </p>
       </div>
     </div>
   );

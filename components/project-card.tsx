@@ -5,11 +5,11 @@ import type { Project } from "@/lib/site";
 const statusBadge: Record<string, { label: string; className: string }> = {
   unreleased: {
     label: "In progress",
-    className: "border-amber-400/40 bg-black/65 text-amber-200",
+    className: "border-amber-400/40 bg-black/75 text-amber-200",
   },
   concept: {
     label: "Concept",
-    className: "border-sky-400/40 bg-black/65 text-sky-200",
+    className: "border-sky-400/40 bg-black/75 text-sky-200",
   },
 };
 
@@ -45,21 +45,20 @@ export function ProjectCard({ project }: { project: Project }) {
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, 430px"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="object-cover"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-soft)] via-transparent to-transparent opacity-20" />
 
         {(winner || badge) && (
           <div className="absolute left-3 top-3 flex items-center gap-1.5">
             {winner && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-black/65 px-2 py-0.5 text-[11px] font-medium text-amber-200 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-black/75 px-2 py-0.5 text-[11px] font-medium text-amber-200">
                 <Icon.trophy className="h-3 w-3" />
                 Hackathon winner
               </span>
             )}
             {badge && (
               <span
-                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium backdrop-blur-sm ${badge.className}`}
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${badge.className}`}
               >
                 {badge.label}
               </span>
@@ -73,7 +72,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 className="text-lg font-semibold tracking-tight text-[var(--ink)]">
             {title}
           </h3>
-          <span className="font-mono text-xs text-[var(--ink-faint)]">{year}</span>
+          <span className="text-sm tabular-nums text-[var(--ink-faint)]">{year}</span>
         </div>
 
         <p className="mb-4 text-sm leading-relaxed text-[var(--ink-dim)]">
@@ -81,16 +80,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </p>
 
         <div className="mt-auto space-y-4">
-          <div className="flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-[var(--line)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-faint)]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          <p className="text-[13px] text-[var(--ink-faint)]">{tags.join(", ")}</p>
 
           {links.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--line)] pt-4">
