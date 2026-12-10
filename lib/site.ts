@@ -34,7 +34,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A 24/7 radio station streaming old concerts through Archive.org and ReListen.net, right from the browser or a Sonos.",
-    image: "/images/projects/relistenradio.jpg",
+    image: "/images/projects/relistenradio.webp",
     tags: ["TypeScript", "Hono", "Bun", "Icecast", "Liquidsoap"],
     liveUrl: "https://radio.aserver.online",
     status: "released",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A Pokémon collection tracker with more customization and more features than the trackers that already existed.",
-    image: "/images/projects/pokedex0.jpg",
+    image: "/images/projects/pokedex0.webp",
     tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
     twitter: "https://x.com/PokedexZero",
     liveUrl: "https://pokedex0.com",
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A platform where AI agents get better over time using multi-armed bandit learning, teaching each other, and competing in an evolutionary setup.",
-    image: "/images/projects/convergence.jpg",
+    image: "/images/projects/convergence.webp",
     tags: ["Python", "Reinforcement Learning", "Thompson Sampling"],
     devpost: "https://devpost.com/software/the-convergence",
     winner: true,
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "An AI travel guide that plans custom itineraries, with several guide personalities to choose from and fact-checked stops.",
-    image: "/images/projects/detour.jpg",
+    image: "/images/projects/detour.webp",
     tags: ["React Native", "Expo", "DigitalOcean", "TypeScript"],
     github: "https://github.com/spjoes/detour",
     devpost: "https://devpost.com/software/detour-xdv26b",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A live-streaming platform for bands and independent artists to broadcast concerts, jam sessions, and more to their audience.",
-    image: "/images/projects/longday.jpg",
+    image: "/images/projects/longday.webp",
     tags: ["Next.js", "TypeScript", "MongoDB", "LiveKit"],
     twitter: "https://x.com/LongdayTV",
     status: "unreleased",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "This website. Projects, a blog, and whatever I've been listening to on Apple Music.",
-    image: "/images/projects/persndev.jpg",
+    image: "/images/projects/persndev.webp",
     tags: ["Next.js", "TypeScript", "Tailwind", "Cloudflare"],
     github: "https://github.com/spjoes/persn.dev",
     liveUrl: "https://persn.dev",

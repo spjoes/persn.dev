@@ -3,6 +3,10 @@ import { getDeveloperToken } from "./token";
 
 export const dynamic = "force-dynamic";
 
+const CACHE_KEY_URL = "https://persn.dev/__cache/apple-music/recent-tracks";
+const EDGE_CACHE_CONTROL = "public, max-age=30";
+const BROWSER_CACHE_CONTROL = "no-cache";
+
 interface AppleMusicSong {
   id: string;
   type: string;
@@ -55,6 +59,25 @@ export async function GET() {
       { error: "Apple Music user token not configured" },
       { status: 500 }
     );
+  }
+
+  const edgeCache =
+    typeof caches !== "undefined"
+      ? (caches as unknown as { default?: Cache }).default
+      : undefined;
+  const cacheRequest = new Request(CACHE_KEY_URL);
+
+  if (edgeCache) {
+    const cached = await edgeCache.match(cacheRequest);
+    if (cached) {
+      const headers = new Headers(cached.headers);
+      headers.set("Cache-Control", BROWSER_CACHE_CONTROL);
+      headers.set("X-Apple-Music-Cache", "HIT");
+      return new Response(cached.body, {
+        status: cached.status,
+        headers,
+      });
+    }
   }
 
   try {
@@ -114,14 +137,35 @@ export async function GET() {
         artist: attributes.artistName ?? "Unknown artist",
         album: attributes.albumName ?? "",
         artworkUrl: attributes.artwork?.url
-          ? attributes.artwork.url.replace("{w}", "600").replace("{h}", "600")
+          ? attributes.artwork.url.replace("{w}", "440").replace("{h}", "440")
+          : "",
+        paletteUrl: attributes.artwork?.url
+          ? attributes.artwork.url.replace("{w}", "64").replace("{h}", "64")
           : "",
         // Uploaded or unmatched library songs may have no public catalog URL.
         trackUrl: attributes.url ?? null,
       };
     });
 
-    return NextResponse.json(tracks);
+    const body = JSON.stringify(tracks);
+
+    if (edgeCache) {
+      const cacheEntry = new Response(body, {
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": EDGE_CACHE_CONTROL,
+        },
+      });
+      await edgeCache.put(cacheRequest, cacheEntry).catch(() => {});
+    }
+
+    return new Response(body, {
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": BROWSER_CACHE_CONTROL,
+        "X-Apple-Music-Cache": "MISS",
+      },
+    });
   } catch (error) {
     console.error("Failed to fetch Apple Music data", error);
     return NextResponse.json(

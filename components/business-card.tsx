@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Icon, type IconName } from "./icons";
 import { site } from "@/lib/site";
 
@@ -48,13 +47,15 @@ export function BusinessCard({ contactPhone }: { contactPhone: string | null }) 
         <div className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--bg-soft)] shadow-2xl shadow-black/50">
           <div className="flex items-center gap-4 border-b border-[var(--line)] p-6">
             <div className="h-16 w-16 flex-shrink-0 overflow-hidden rounded-2xl border border-[var(--line-strong)]">
-              <Image
-                src="/images/picture.jpg"
+              <img
+                src="/images/picture.webp"
                 alt="Joseph Kerper"
                 width={64}
                 height={64}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover"
-                priority
               />
             </div>
             <div>

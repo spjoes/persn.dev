@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, type CSSProperties } from "react";
-import Image from "next/image";
 import { Icon } from "./icons";
 
 interface AppleMusicTrack {
@@ -10,6 +9,7 @@ interface AppleMusicTrack {
   artist: string;
   album: string;
   artworkUrl: string;
+  paletteUrl?: string;
   trackUrl: string | null;
 }
 
@@ -458,11 +458,16 @@ export function RecentlyPlayed() {
 
     void fetchRecentTracks();
     const interval = setInterval(() => {
-      void fetchRecentTracks();
+      if (!document.hidden) void fetchRecentTracks();
     }, 20000);
+    const onVisibilityChange = () => {
+      if (!document.hidden) void fetchRecentTracks();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       cancelled = true;
       clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
@@ -470,12 +475,14 @@ export function RecentlyPlayed() {
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      const pending = tracks.filter((t) => t.artworkUrl && !palettes[t.id]);
+      const pending = tracks.filter(
+        (t) => (t.paletteUrl || t.artworkUrl) && !palettes[t.id]
+      );
       if (pending.length === 0) return;
       const results = await Promise.all(
         pending.map(async (t) => ({
           id: t.id,
-          palette: await extractAlbumPalette(t.artworkUrl),
+          palette: await extractAlbumPalette(t.paletteUrl || t.artworkUrl),
         }))
       );
       if (cancelled) return;
@@ -578,15 +585,13 @@ export function RecentlyPlayed() {
                 />
                 <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[var(--line)] shadow-[0_2px_14px_-6px_rgba(0,0,0,0.7)] transition-all duration-300 will-change-transform group-hover:-translate-y-1.5 group-hover:[border-color:var(--album-border)] group-hover:shadow-[0_16px_38px_-12px_var(--album-shadow),0_0_0_1px_var(--album-border)] group-focus-visible:[border-color:var(--album-border)]">
                   {track.artworkUrl ? (
-                    <Image
+                    <img
                       src={track.artworkUrl}
                       alt=""
-                      fill
-                      sizes="(max-width: 640px) 45vw, 220px"
-                      className="object-cover"
-                      quality={92}
-                      unoptimized
-                      priority={index < 2}
+                      loading={index < 2 ? "eager" : "lazy"}
+                      fetchPriority={index < 2 ? "high" : "auto"}
+                      decoding="async"
+                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <div className="h-full w-full bg-[var(--bg-soft)]" />

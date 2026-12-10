@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts, formatDate } from "@/lib/posts";
 import { SubscribeButton } from "@/components/subscribe-button";
 import { Icon } from "@/components/icons";
+
+export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -68,12 +69,12 @@ export default async function BlogPage() {
               </div>
               {post.cover ? (
                 <div className="relative hidden aspect-[16/10] w-40 shrink-0 justify-self-end overflow-hidden rounded-xl border border-[var(--line)] sm:block">
-                  <Image
+                  <img
                     src={post.cover}
                     alt=""
-                    fill
-                    sizes="160px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               ) : (

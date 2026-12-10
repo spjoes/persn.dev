@@ -9,6 +9,8 @@ import {
   siteUrl,
 } from "@/lib/feed";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const posts = await getFeedPosts();
   const updated = posts[0]?.date

@@ -4,6 +4,7 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adapter";
 
 export default defineConfig({
   plugins: [
@@ -16,7 +17,10 @@ export default defineConfig({
         ],
       }),
     },
-    vinext(),
+    vinext({
+      cache: { cdn: staticAssetsAdapter() },
+      prerender: { routes: "*" },
+    }),
     cloudflare({
       viteEnvironment: {
         name: "rsc",

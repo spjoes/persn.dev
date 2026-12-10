@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { site, projects, contributions, contributionsIntro } from "@/lib/site";
 import { SocialRow } from "@/components/social-row";
 import { LocalClock } from "@/components/local-clock";
@@ -6,6 +5,8 @@ import { RecentlyPlayed } from "@/components/recently-played";
 import { ProjectCard } from "@/components/project-card";
 import { Contact } from "@/components/contact";
 import { Icon } from "@/components/icons";
+
+export const dynamic = "force-static";
 
 const container = "mx-auto w-full max-w-7xl px-6 sm:px-10";
 
@@ -44,13 +45,15 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto aspect-square w-full max-w-48 overflow-hidden rounded-2xl border border-(--line) sm:max-w-64 lg:mx-0 lg:max-w-none">
-            <Image
-              src="/images/picture.jpg"
+            <img
+              src="/images/picture.webp"
               alt="Joseph Kerper"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 460px"
-              className="object-cover"
+              width={960}
+              height={768}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
         </div>

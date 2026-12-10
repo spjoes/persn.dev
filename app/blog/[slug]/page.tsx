@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost, formatDate } from "@/lib/posts";
 import { Icon } from "@/components/icons";
+
+export const dynamic = "force-static";
 
 interface BlogPostProps {
   params: Promise<{ slug: string }>;
@@ -103,14 +104,13 @@ export default async function BlogPost({ params }: BlogPostProps) {
           {post.cover ? (
             <figure className="mb-10">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--line)]">
-                <Image
+                <img
                   src={post.cover}
                   alt={post.coverAlt || post.title}
-                  fill
-                  priority
-                  quality={90}
-                  sizes="(max-width: 1024px) 100vw, 900px"
-                  className="object-cover"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
             </figure>

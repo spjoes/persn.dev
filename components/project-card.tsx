@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Icon } from "./icons";
 import type { Project } from "@/lib/site";
 
@@ -40,12 +39,14 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)] transition-colors duration-300 hover:border-[var(--line-strong)]">
       <div className="relative aspect-[16/10] w-full overflow-hidden">
-        <Image
+        <img
           src={image}
           alt={title}
-          fill
-          sizes="(max-width: 768px) 100vw, 430px"
-          className="object-cover"
+          width={960}
+          height={540}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
         />
 
         {(winner || badge) && (
