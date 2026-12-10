@@ -41,7 +41,7 @@ export const projects: Project[] = [
   },
   {
     title: "Pokedex0",
-    year: "2025",
+    year: "2025-2026",
     description:
       "A Pokémon collection tracker with more customization and more features than the trackers that already existed.",
     image: "/images/projects/pokedex0.webp",
@@ -85,7 +85,7 @@ export const projects: Project[] = [
   },
   {
     title: "persn.dev",
-    year: "2025",
+    year: "2025-2026",
     description:
       "This website. Projects, a blog, and whatever I've been listening to on Apple Music.",
     image: "/images/projects/persndev.webp",
