@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: import.meta.dirname,
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   images: {
+    qualities: [75, 90, 92],
     remotePatterns: [
       {
         protocol: "https",
@@ -14,8 +12,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({
-  extension: /\.(md|mdx)$/,
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;

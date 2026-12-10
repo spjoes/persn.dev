@@ -34,7 +34,10 @@ const DEV_TOKEN_CHECK_URL =
 async function getAppleErrorMessage(response: Response) {
   let errorDetail = "";
   try {
-    const body = await response.json();
+    const body = (await response.json()) as {
+      errors?: Array<{ detail?: string; title?: string }>;
+      error?: string;
+    };
     const detail =
       body?.errors?.[0]?.detail ?? body?.errors?.[0]?.title ?? body?.error;
     if (typeof detail === "string") errorDetail = detail;
@@ -96,7 +99,7 @@ export async function GET() {
       );
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as { data?: AppleMusicSong[] };
     const songs: AppleMusicSong[] = data.data ?? [];
 
     const tracks = songs.map((song) => {

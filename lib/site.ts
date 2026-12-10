@@ -89,7 +89,7 @@ export const projects: Project[] = [
     description:
       "This website. Projects, a blog, and whatever I've been listening to on Apple Music.",
     image: "/images/projects/persndev.jpg",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
+    tags: ["Next.js", "TypeScript", "Tailwind", "Cloudflare"],
     github: "https://github.com/spjoes/persn.dev",
     liveUrl: "https://persn.dev",
     status: "released",

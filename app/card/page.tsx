@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { BusinessCard } from "@/components/business-card";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Card",
   description: "Joseph Kerper, contact card.",

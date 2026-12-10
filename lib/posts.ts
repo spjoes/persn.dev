@@ -1,6 +1,4 @@
-import { readdir, readFile } from "fs/promises";
-import path from "path";
-import matter from "gray-matter";
+import type { ComponentType } from "react";
 
 export interface PostMeta {
   slug: string;
@@ -15,10 +13,17 @@ export interface PostMeta {
 }
 
 export interface Post extends PostMeta {
-  content: string;
+  Content: ComponentType;
 }
 
-const postsDirectory = path.join(process.cwd(), "app/blog/posts");
+interface MdxPostModule {
+  default: ComponentType;
+  frontmatter?: Record<string, unknown>;
+}
+
+const postModules = import.meta.glob<MdxPostModule>("../app/blog/posts/*.mdx", {
+  eager: true,
+});
 
 function toMeta(filename: string, data: Record<string, unknown>): PostMeta {
   const cover = (data.cover as string) || (data.image as string) || undefined;
@@ -27,41 +32,38 @@ function toMeta(filename: string, data: Record<string, unknown>): PostMeta {
     title: (data.title as string) || "Untitled",
     description: (data.description as string) || "",
     date: (data.date as string) || "",
-    tags: (data.tags as string[]) || [],
+    tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
     cover: cover ? cover.trim() : undefined,
     coverAlt: (data.coverAlt as string) || undefined,
   };
 }
 
+const allPosts: Post[] = Object.entries(postModules)
+  .map(([filePath, mod]) => {
+    const filename = filePath.split("/").pop() ?? filePath;
+    return {
+      ...toMeta(filename, mod.frontmatter ?? {}),
+      Content: mod.default,
+    };
+  })
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+const postsBySlug = new Map(allPosts.map((post) => [post.slug, post]));
+
 export async function getAllPosts(): Promise<PostMeta[]> {
-  try {
-    const filenames = await readdir(postsDirectory);
-    const posts = await Promise.all(
-      filenames
-        .filter((name) => name.endsWith(".mdx"))
-        .map(async (filename) => {
-          const contents = await readFile(path.join(postsDirectory, filename), "utf8");
-          const { data } = matter(contents);
-          return toMeta(filename, data);
-        })
-    );
-    return posts.sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-    );
-  } catch {
-    return [];
-  }
+  return allPosts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    tags: post.tags,
+    cover: post.cover,
+    coverAlt: post.coverAlt,
+  }));
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
-  try {
-    const filePath = path.join(postsDirectory, `${slug}.mdx`);
-    const contents = await readFile(filePath, "utf8");
-    const { data, content } = matter(contents);
-    return { ...toMeta(`${slug}.mdx`, data), content };
-  } catch {
-    return null;
-  }
+  return postsBySlug.get(slug) ?? null;
 }
 
 export function formatDate(value: string) {

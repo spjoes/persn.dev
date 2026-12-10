@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, type CSSProperties } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import Image from "next/image";
 import { Icon } from "./icons";
 
@@ -428,31 +428,43 @@ export function RecentlyPlayed() {
   const [loading, setLoading] = useState(true);
   const [palettes, setPalettes] = useState<Record<string, AlbumPalette>>({});
 
-  const fetchRecentTracks = useCallback(async () => {
-    try {
-      const response = await fetch("/api/apple-music");
-      const data = await response.json().catch(() => null);
-      if (!response.ok || !Array.isArray(data)) {
-        const message =
-          typeof data?.error === "string"
-            ? data.error
-            : "Couldn't reach Apple Music";
-        throw new Error(message);
-      }
-      setTracks(data as AppleMusicTrack[]);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't load music");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchRecentTracks();
-    const interval = setInterval(fetchRecentTracks, 20000);
-    return () => clearInterval(interval);
-  }, [fetchRecentTracks]);
+    let cancelled = false;
+
+    const fetchRecentTracks = async () => {
+      try {
+        const response = await fetch("/api/apple-music");
+        const data = (await response.json().catch(() => null)) as
+          | AppleMusicTrack[]
+          | { error?: string }
+          | null;
+        if (cancelled) return;
+        if (!response.ok || !Array.isArray(data)) {
+          const message =
+            data && !Array.isArray(data) && typeof data.error === "string"
+              ? data.error
+              : "Couldn't reach Apple Music";
+          throw new Error(message);
+        }
+        setTracks(data);
+        setError(null);
+      } catch (err) {
+        if (cancelled) return;
+        setError(err instanceof Error ? err.message : "Couldn't load music");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    void fetchRecentTracks();
+    const interval = setInterval(() => {
+      void fetchRecentTracks();
+    }, 20000);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
 
   // Extract accent palettes for new artwork
   useEffect(() => {

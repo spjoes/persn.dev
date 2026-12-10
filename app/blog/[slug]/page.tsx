@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { readdir } from "fs/promises";
-import path from "path";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import { getPost, formatDate } from "@/lib/posts";
+import { getAllPosts, getPost, formatDate } from "@/lib/posts";
 import { Icon } from "@/components/icons";
 
 interface BlogPostProps {
@@ -13,15 +10,8 @@ interface BlogPostProps {
 }
 
 export async function generateStaticParams() {
-  try {
-    const dir = path.join(process.cwd(), "app/blog/posts");
-    const filenames = await readdir(dir);
-    return filenames
-      .filter((name) => name.endsWith(".mdx"))
-      .map((filename) => ({ slug: filename.replace(".mdx", "") }));
-  } catch {
-    return [];
-  }
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -129,7 +119,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
           )}
 
           <div className="prose max-w-[72ch]">
-            <MDXRemote source={post.content} />
+            <post.Content />
           </div>
 
           <hr className="my-12 border-[var(--line)]" />
