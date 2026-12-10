@@ -38,13 +38,20 @@ export const metadata: Metadata = {
     title: `${site.name} · ${site.role}`,
     description: site.description,
     siteName: site.handle,
-    images: ["/images/picture.jpg"],
+    images: [
+      {
+        url: "/images/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} · ${site.role}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} · ${site.role}`,
     description: site.description,
-    images: ["/images/picture.jpg"],
+    images: ["/images/og.png"],
   },
   icons: { icon: "/favicon.ico" },
 };
